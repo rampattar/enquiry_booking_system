@@ -1,6 +1,16 @@
 import axios from 'axios';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || '/api';
+const PRODUCTION_API_URL = 'https://enquiry-booking-system.onrender.com/api';
+
+const rawApiUrl = import.meta.env.VITE_API_URL?.trim();
+const normalizedEnvApiUrl = rawApiUrl
+  ? rawApiUrl.replace(/\/+$/, '').endsWith('/api')
+    ? rawApiUrl.replace(/\/+$/, '')
+    : `${rawApiUrl.replace(/\/+$/, '')}/api`
+  : '';
+
+const API_BASE_URL =
+  normalizedEnvApiUrl || (import.meta.env.PROD ? PRODUCTION_API_URL : '/api');
 
 const apiClient = axios.create({
   baseURL: API_BASE_URL,

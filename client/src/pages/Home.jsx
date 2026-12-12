@@ -145,10 +145,10 @@ export default function Home() {
 
   return (
     <div className="space-y-16 sm:space-y-24">
-      
+
       {/* 1. Hero Section - Deep Navy & Vibrant Cyan (Inspired by Reference Image 2) */}
       <section className="relative pt-10 sm:pt-16 pb-16 sm:pb-24 overflow-hidden bg-[#0E3854] text-white">
-        
+
         {/* Subtle geometric wireframe & cyan background elements */}
         <div className="absolute top-0 right-0 w-1/2 h-full opacity-10 bg-[radial-gradient(#48B6B7_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
         <div className="absolute -top-24 -left-24 w-96 h-96 bg-[#48B6B7]/15 rounded-full blur-3xl pointer-events-none" />
@@ -159,7 +159,7 @@ export default function Home() {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-            
+
             {/* Left Column: Heading, Subtitle, Signature Button (Image 2 style) */}
             <motion.div
               initial={{ opacity: 0, y: 15 }}
@@ -176,7 +176,7 @@ export default function Home() {
               {/* Bold Tri-Line Title (Reference Image 2: "CONFIDENTIAL / PSYCHIATRIC / CARE IN MADURAI") */}
               <div className="space-y-1">
                 <span className="block text-3xl sm:text-4xl lg:text-5xl font-sans font-extrabold tracking-wider text-white uppercase">
-                  CONFIDENTIAL
+                  BEST CONFIDENTIAL
                 </span>
                 <span className="inline-block text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-white border-2 border-white/90 px-3 sm:px-4 py-0.5 rounded-sm my-1 tracking-tight">
                   PSYCHOLOGICAL
@@ -188,7 +188,7 @@ export default function Home() {
 
               {/* Subtitle */}
               <p className="text-base sm:text-lg text-cyan-100 leading-relaxed max-w-2xl mx-auto lg:mx-0 font-light">
-                Empathetic assessment and counselling for stress, marital discord, anxiety, adolescent behavioural guidance, and mental wellbeing by a seasoned Consultant Psychologist.
+                Empathetic assessment and counselling for stress, marital discord, anxiety, adolescent behavioural guidance, and mental wellbeing by a seasoned Consultant Psychologist in Madurai.
               </p>
 
               {/* Action Buttons: Signature Vibrant Cyan Pill Button */}
@@ -202,7 +202,7 @@ export default function Home() {
                 >
                   Book a Session
                 </Button>
-                
+
                 <Button
                   to="/therapies"
                   variant="outline"
@@ -258,7 +258,7 @@ export default function Home() {
         >
           {/* Subtle background decorative shapes */}
           <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-white/10 skew-x-12 pointer-events-none" />
-          
+
           {/* Left Side: Icon + Heading + Text */}
           <div className="flex items-center gap-4 sm:gap-6 relative z-10 text-center sm:text-left">
             <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/20 border-2 border-white/40 flex items-center justify-center shrink-0 mx-auto sm:mx-0 shadow-inner">
@@ -337,7 +337,7 @@ export default function Home() {
       <section className="bg-white py-16 sm:py-24 border-y border-softgrey-200 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-            
+
             {/* Left Column: Description & 4 Pillars (Image 3 style) */}
             <motion.div
               initial={{ opacity: 0, x: -20 }}
@@ -475,7 +475,7 @@ export default function Home() {
       <section className="bg-ice-100 py-16 sm:py-20 border-b border-softgrey-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            
+
             <div className="lg:col-span-6 space-y-5">
               <span className="badge-navy">Academic &amp; Clinical Background</span>
               <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#0E3854]">

@@ -29,15 +29,53 @@ import dashboardRoutes from './routes/dashboardRoutes.js';
 const app = express();
 const PORT = process.env.PORT || 5000;
 
+// Trust first proxy (required for Render / reverse proxies and express-rate-limit)
+app.set('trust proxy', 1);
+
 // Connect to MongoDB Database
 connectDB();
 
-// Security & Utility Middleware
-app.use(helmet());
-app.use(cors({
-  origin: process.env.CLIENT_URL || 'http://localhost:3000',
+// Allowed CORS Origins (Production Vercel + Local Dev + Env Overrides)
+const defaultAllowedOrigins = [
+  'https://enquiry-booking-system.vercel.app',
+  'http://localhost:3000',
+  'http://localhost:5173',
+];
+
+const envOrigins = (process.env.CLIENT_URL || '')
+  .split(',')
+  .map((origin) => origin.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+
+const allowedOrigins = Array.from(new Set([...defaultAllowedOrigins, ...envOrigins]));
+
+const corsOptions = {
+  origin(origin, callback) {
+    // Allow requests without an Origin header (e.g. curl, health checks, server-to-server)
+    if (!origin) {
+      return callback(null, true);
+    }
+
+    const normalizedOrigin = origin.replace(/\/+$/, '');
+    if (allowedOrigins.includes(normalizedOrigin)) {
+      return callback(null, true);
+    }
+
+    const corsError = new Error(`Not allowed by CORS: ${origin}`);
+    corsError.status = 403;
+    return callback(corsError);
+  },
   credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+};
+
+// Security & Utility Middleware
+app.use(helmet({
+  crossOriginResourcePolicy: { policy: 'cross-origin' },
 }));
+app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
 app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: true, limit: '1mb' }));
 

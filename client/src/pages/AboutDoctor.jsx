@@ -109,11 +109,11 @@ export default function AboutDoctor() {
 
   return (
     <div className="space-y-16 sm:space-y-24 py-8 sm:py-14">
-      
+
       {/* 1. Profile Hero Section */}
       <section id="profile" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          
+
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
@@ -121,7 +121,7 @@ export default function AboutDoctor() {
             className="lg:col-span-7 space-y-6"
           >
             <span className="badge-navy">Consultant Psychologist Profile</span>
-            
+
             <h1 className="text-4xl sm:text-5xl font-serif font-bold text-[#0E3854] tracking-tight">
               Dr. Sharmila Siraj
             </h1>
@@ -186,7 +186,7 @@ export default function AboutDoctor() {
       {/* 2. Educational Qualifications Timeline */}
       <section id="education" className="bg-white py-16 sm:py-20 border-y border-softgrey-200 scroll-mt-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
+
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -213,9 +213,8 @@ export default function AboutDoctor() {
                 className="relative group"
               >
                 {/* Timeline node */}
-                <div className={`absolute -left-[31px] sm:-left-[47px] top-1.5 w-5 h-5 rounded-full border-4 border-white transition-all ${
-                  item.current ? 'bg-[#48B6B7] ring-4 ring-cyan-100' : 'bg-[#0E3854] ring-2 ring-navy-100'
-                }`} />
+                <div className={`absolute -left-[31px] sm:-left-[47px] top-1.5 w-5 h-5 rounded-full border-4 border-white transition-all ${item.current ? 'bg-[#48B6B7] ring-4 ring-cyan-100' : 'bg-[#0E3854] ring-2 ring-navy-100'
+                  }`} />
 
                 <div className="bg-ice-50 rounded-2xl p-6 border border-softgrey-200 hover:border-[#48B6B7] shadow-soft transition-all">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
@@ -272,16 +271,14 @@ export default function AboutDoctor() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: idx * 0.08 }}
-              className={`rounded-3xl p-6 sm:p-8 border shadow-soft transition-all ${
-                exp.highlight 
-                  ? 'bg-gradient-to-br from-cyan-50/70 to-white border-cyan-300 ring-1 ring-cyan-200' 
-                  : 'bg-white border-softgrey-200'
-              }`}
+              className={`rounded-3xl p-6 sm:p-8 border shadow-soft transition-all ${exp.highlight
+                ? 'bg-gradient-to-br from-cyan-50/70 to-white border-cyan-300 ring-1 ring-cyan-200'
+                : 'bg-white border-softgrey-200'
+                }`}
             >
               <div className="flex items-center justify-between gap-2 mb-3">
-                <span className={`text-xs font-semibold px-2.5 py-1 rounded-full font-nav ${
-                  exp.highlight ? 'bg-[#0E3854] text-white' : 'bg-cyan-100 text-[#0E3854]'
-                }`}>
+                <span className={`text-xs font-semibold px-2.5 py-1 rounded-full font-nav ${exp.highlight ? 'bg-[#0E3854] text-white' : 'bg-cyan-100 text-[#0E3854]'
+                  }`}>
                   {exp.period}
                 </span>
                 <Briefcase className="w-4 h-4 text-[#48B6B7]" />
@@ -290,7 +287,7 @@ export default function AboutDoctor() {
               <h3 className="text-lg font-serif font-bold text-[#0E3854] mb-1">
                 {exp.role}
               </h3>
-              
+
               <div className="text-xs font-semibold text-[#2E8485] mb-3 font-nav">
                 {exp.organization}
               </div>
